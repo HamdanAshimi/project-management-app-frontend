@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Outlet, useNavigate, useMatch } from "react-router-dom";
 import toast from "react-hot-toast";
 
+import DashboardHeader from "./DashboardHeader.jsx";
 import ProjectsSidebar from "../components/projects/ProjectsSidebar.jsx";
 import API from "../services/api.js";
 
@@ -138,28 +139,32 @@ export default function DashboardLayout() {
   }
 
   return (
-    <main className="my-4 flex min-h-screen flex-row gap-3 md:my-8 md:gap-8">
-      <ProjectsSidebar
-        onStartAddProject={() => navigate("/dashboard/new-project")}
-        projects={projects}
-        onSelectProject={handleSelectProject}
-        selectedProjectId={selectedProjectId}
-      />
+    <div className="min-h-screen bg-slate-900">
+      <DashboardHeader />
 
-      <div className="min-w-0 flex-1">
-        <Outlet
-          context={{
-            projectsState: {
-              projects,
-              selectedProjectId,
-            },
-            handleAddProject,
-            handleSelectProject,
-            handleDeleteProject,
-            handleEditProject,
-          }}
+      <main className="my-4 flex min-h-[calc(100vh-100px)] flex-row gap-3 md:my-8 md:gap-8">
+        <ProjectsSidebar
+          onStartAddProject={() => navigate("/dashboard/new-project")}
+          projects={projects}
+          onSelectProject={handleSelectProject}
+          selectedProjectId={selectedProjectId}
         />
-      </div>
-    </main>
+
+        <div className="min-w-0 flex-1">
+          <Outlet
+            context={{
+              projectsState: {
+                projects,
+                selectedProjectId,
+              },
+              handleAddProject,
+              handleSelectProject,
+              handleDeleteProject,
+              handleEditProject,
+            }}
+          />
+        </div>
+      </main>
+    </div>
   );
 }
