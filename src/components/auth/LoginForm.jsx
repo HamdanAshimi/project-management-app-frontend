@@ -1,11 +1,15 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 
 import { isEmail, isNotEmpty, hasMinLength } from "./util/validation.js";
 import { userInput } from "./hooks/userInput.js";
+import useAuth from "../../components/auth/hooks/useAuth.js";
 
 export default function LoginForm() {
   const navigate = useNavigate();
+  const { login } = useAuth();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const {
     value: emailValue,
@@ -21,7 +25,7 @@ export default function LoginForm() {
     validate: validatePassword,
   } = userInput("", (value) => !isNotEmpty(value) || !hasMinLength(value, 6));
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
     const emailHasError = validateEmail();
@@ -43,8 +47,20 @@ export default function LoginForm() {
       return;
     }
 
-    toast.success("Login successful!");
-    navigate("/dashboard");
+    try {
+      setIsSubmitting(true);
+
+      await login(emailValue.trim(), passwordValue);
+
+      toast.success("Login successful!");
+      navigate("/dashboard");
+    } catch (error) {
+      toast.error(
+        error.response?.data?.message || "Login failed. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -81,9 +97,10 @@ export default function LoginForm() {
 
       <button
         type="submit"
-        className="w-full py-3 text-sm font-semibold text-white transition rounded-lg bg-blue-500 hover:bg-blue-400 sm:text-base"
+        disabled={isSubmitting}
+        className="w-full py-3 text-sm font-semibold text-white transition rounded-lg bg-blue-500 hover:bg-blue-400 disabled:opacity-50 sm:text-base"
       >
-        Login
+        {isSubmitting ? "Logging in..." : "Login"}
       </button>
     </form>
   );
