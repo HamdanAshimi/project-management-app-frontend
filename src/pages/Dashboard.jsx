@@ -7,14 +7,8 @@ export default function Dashboard() {
   const navigate = useNavigate();
   const { projectId } = useParams();
 
-  const {
-    projectsState,
-    handleAddTask,
-    handleDeleteTask,
-    handleDeleteProject,
-    handleEditTask,
-    handleEditProject,
-  } = useOutletContext();
+  const { projectsState, handleDeleteProject, handleEditProject } =
+    useOutletContext();
 
   const selectedProject = projectsState.projects.find(
     (project) => project._id === projectId,
@@ -36,13 +30,7 @@ export default function Dashboard() {
         key={selectedProject._id}
         project={selectedProject}
         onDelete={handleDeleteProject}
-        onAddTask={handleAddTask}
-        onDeleteTask={handleDeleteTask}
-        onEditTask={handleEditTask}
         onEditProject={handleEditProject}
-        tasks={projectsState.tasks.filter(
-          (task) => task.projectId === selectedProject._id,
-        )}
       />
     </div>
   );

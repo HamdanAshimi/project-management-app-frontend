@@ -11,7 +11,6 @@ export default function DashboardLayout() {
   const selectedProjectId = match?.params.projectId;
 
   const [projects, setProjects] = useState([]);
-  const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
 
@@ -108,10 +107,6 @@ export default function DashboardLayout() {
         prevProjects.filter((project) => project._id !== selectedProjectId),
       );
 
-      setTasks((prevTasks) =>
-        prevTasks.filter((task) => task.projectId !== selectedProjectId),
-      );
-
       toast.success("Project deleted successfully!");
 
       navigate("/dashboard");
@@ -121,29 +116,6 @@ export default function DashboardLayout() {
   }
 
   // Tasks remain local for now
-  function handleAddTask(text) {
-    if (!selectedProjectId || !text.trim()) return;
-
-    const newTask = {
-      text: text.trim(),
-      projectId: selectedProjectId,
-      id: Math.random(),
-    };
-
-    setTasks((prevTasks) => [newTask, ...prevTasks]);
-  }
-
-  function handleDeleteTask(id) {
-    setTasks((prevTasks) => prevTasks.filter((task) => task.id !== id));
-  }
-
-  function handleEditTask(id, newText) {
-    setTasks((prevTasks) =>
-      prevTasks.map((task) =>
-        task.id === id ? { ...task, text: newText } : task,
-      ),
-    );
-  }
 
   if (loading) {
     return (
@@ -179,15 +151,11 @@ export default function DashboardLayout() {
           context={{
             projectsState: {
               projects,
-              tasks,
               selectedProjectId,
             },
             handleAddProject,
             handleSelectProject,
             handleDeleteProject,
-            handleAddTask,
-            handleDeleteTask,
-            handleEditTask,
             handleEditProject,
           }}
         />

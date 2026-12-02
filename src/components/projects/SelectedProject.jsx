@@ -2,15 +2,7 @@ import { useState } from "react";
 
 import Tasks from "../../tasks/Tasks";
 
-export default function SelectedProject({
-  project,
-  onDelete,
-  onAddTask,
-  onDeleteTask,
-  onEditTask,
-  onEditProject,
-  tasks,
-}) {
+export default function SelectedProject({ project, onDelete, onEditProject }) {
   const [isEditing, setIsEditing] = useState(false);
   const [editedTitle, setEditedTitle] = useState(project.title);
   const [editedDescription, setEditedDescription] = useState(
@@ -93,13 +85,7 @@ export default function SelectedProject({
         )}
       </header>
 
-      <Tasks
-        onAdd={onAddTask}
-        onDelete={onDeleteTask}
-        onEdit={onEditTask}
-        onEditProject={onEditProject}
-        tasks={tasks}
-      />
+      <Tasks key={project._id} projectId={project._id} />
     </div>
   );
 }

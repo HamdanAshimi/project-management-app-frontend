@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 
 import Modal from "../ui/Modal.jsx";
 
-export default function NewTask({ onAdd }) {
+export default function NewTask({ onAdd, disabled }) {
   const modal = useRef();
 
   const [enteredTask, setEnteredTask] = useState("");
@@ -11,18 +11,24 @@ export default function NewTask({ onAdd }) {
     setEnteredTask(event.target.value);
   }
 
-  function handleClick() {
+  async function handleClick() {
+    if (disabled) return;
+
     if (enteredTask.trim() === "") {
       modal.current.open();
       return;
     }
 
-    onAdd(enteredTask);
-    setEnteredTask("");
+    const success = await onAdd(enteredTask.trim());
+
+    if (success) {
+      setEnteredTask("");
+    }
   }
 
   function handleKeyDown(event) {
     if (event.key === "Enter") {
+      event.preventDefault();
       handleClick();
     }
   }
@@ -46,6 +52,7 @@ export default function NewTask({ onAdd }) {
       <div className="flex w-full items-center gap-2 sm:gap-4">
         <input
           type="text"
+          disabled={disabled}
           placeholder="Enter a task..."
           className="min-w-0 flex-1 rounded-sm border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white placeholder-slate-400 focus:border-blue-500 focus:outline-none sm:text-base"
           onChange={handleChange}
@@ -54,7 +61,8 @@ export default function NewTask({ onAdd }) {
         />
 
         <button
-          className="shrink-0 rounded-md bg-blue-500 px-3 py-2 text-sm font-medium text-white hover:bg-blue-400 sm:px-4 sm:text-base"
+          disabled={disabled}
+          className="shrink-0 rounded-md bg-blue-500 px-3 py-2 text-sm font-medium text-white hover:bg-blue-400 disabled:opacity-50 sm:px-4 sm:text-base"
           onClick={handleClick}
         >
           Add Task
