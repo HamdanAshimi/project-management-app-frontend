@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Button from "../../ui/Button.jsx";
 
@@ -8,6 +9,12 @@ export default function ProjectsSidebar({
   selectedProjectId,
 }) {
   const navigate = useNavigate();
+
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredProjects = projects.filter((project) =>
+    project.title.toLowerCase().includes(searchQuery.trim().toLowerCase()),
+  );
 
   return (
     <aside className="w-40 rounded-r-xl bg-slate-800 px-5 py-6 text-white md:w-72 md:min-h-screen md:px-8 md:py-16">
@@ -33,8 +40,24 @@ export default function ProjectsSidebar({
         </Button>
       </div>
 
+      <input
+        type="search"
+        placeholder="Search projects..."
+        value={searchQuery}
+        onChange={(event) => setSearchQuery(event.target.value)}
+        className="w-full px-3 py-2 mt-4 text-sm text-white border rounded-lg bg-slate-900 border-slate-700 placeholder-slate-500 focus:outline-none focus:border-blue-500"
+      />
+
+      {filteredProjects.length === 0 && (
+        <p className="mt-6 text-sm text-slate-400">
+          {projects.length === 0
+            ? "No projects yet."
+            : "No matching projects found."}
+        </p>
+      )}
+
       <ul className="mt-6 md:mt-8">
-        {projects.map((project) => {
+        {filteredProjects.map((project) => {
           let cssClasses =
             "w-full text-left px-2 py-2 rounded-sm my-1 text-slate-400 hover:text-white hover:bg-slate-700";
 
