@@ -25,7 +25,12 @@ export default function ProjectsSidebar({
       </div>
 
       <div className="text-sm md:text-base">
-        <Button onClick={onStartAddProject}>+ Add Project</Button>
+        <Button
+          onClick={onStartAddProject}
+          className="w-auto lg:w-full rounded-md bg-blue-500 px-3 py-2 text-white hover:bg-blue-400 sm:px-4 lg:py-3"
+        >
+          + Add Project
+        </Button>
       </div>
 
       <ul className="mt-6 md:mt-8">
