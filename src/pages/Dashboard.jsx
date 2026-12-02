@@ -39,7 +39,9 @@ export default function Dashboard() {
         onDeleteTask={handleDeleteTask}
         onEditTask={handleEditTask}
         onEditProject={handleEditProject}
-        tasks={projectsState.tasks}
+        tasks={projectsState.tasks.filter(
+          (task) => task.projectId === selectedProject.id,
+        )}
       />
     </div>
   );
