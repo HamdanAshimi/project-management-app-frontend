@@ -15,6 +15,8 @@ export default function DashboardLayout() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
 
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
   // Fetch projects from MongoDB
   useEffect(() => {
     let active = true;
@@ -139,18 +141,51 @@ export default function DashboardLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-900">
-      <DashboardHeader />
+    <div className="flex flex-col min-h-screen bg-slate-900">
+      <DashboardHeader
+        onToggleSidebar={() => setIsSidebarOpen((prev) => !prev)}
+        isSidebarOpen={isSidebarOpen}
+      />
 
-      <main className="my-4 flex min-h-[calc(100vh-100px)] flex-row gap-3 md:my-8 md:gap-8">
-        <ProjectsSidebar
-          onStartAddProject={() => navigate("/dashboard/new-project")}
-          projects={projects}
-          onSelectProject={handleSelectProject}
-          selectedProjectId={selectedProjectId}
+      {/* Mobile overlay */}
+      {isSidebarOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/60 lg:hidden"
+          onClick={() => setIsSidebarOpen(false)}
+          aria-hidden="true"
         />
+      )}
 
-        <div className="min-w-0 flex-1">
+      <main className="flex flex-1 min-w-0 lg:gap-8">
+        {/* Responsive sidebar */}
+        <div
+          className={`fixed inset-y-0 left-0 z-50
+          w-52 max-w-[80vw] sm:w-60 lg:w-72
+          overflow-y-auto bg-slate-800
+          shadow-xl lg:shadow-none
+          transition-transform duration-300 ease-in-out
+          motion-reduce:transition-none
+          lg:static lg:translate-x-0 lg:shrink-0
+          ${
+            isSidebarOpen
+              ? "translate-x-0"
+              : "-translate-x-full invisible lg:visible"
+          }`}
+        >
+          <ProjectsSidebar
+            onStartAddProject={() => {
+              setIsSidebarOpen(false);
+              navigate("/dashboard/new-project");
+            }}
+            projects={projects}
+            onSelectProject={handleSelectProject}
+            selectedProjectId={selectedProjectId}
+            onClose={() => setIsSidebarOpen(false)}
+          />
+        </div>
+
+        {/* Main content */}
+        <div className="flex-1 min-w-0 px-4 py-6 md:px-6">
           <Outlet
             context={{
               projectsState: {
