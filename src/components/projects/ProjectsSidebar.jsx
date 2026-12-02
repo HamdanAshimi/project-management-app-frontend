@@ -1,18 +1,13 @@
 import { useNavigate } from "react-router-dom";
+import Button from "../../ui/Button.jsx";
 
-import Button from "../../ui/Button";
-
-export default function ProjectSidebar({
+export default function ProjectsSidebar({
   onStartAddProject,
   projects,
   onSelectProject,
   selectedProjectId,
 }) {
   const navigate = useNavigate();
-
-  function handleSelectProject(id) {
-    onSelectProject(id);
-  }
 
   return (
     <aside className="w-40 rounded-r-xl bg-slate-800 px-5 py-6 text-white md:w-72 md:min-h-screen md:px-8 md:py-16">
@@ -22,7 +17,7 @@ export default function ProjectSidebar({
         </h2>
 
         <button
-          onClick={() => navigate(-1)}
+          onClick={() => navigate("/dashboard")}
           className="px-1 py-1 text-xs text-slate-400 hover:text-white md:px-2 md:text-sm"
         >
           ← Back
@@ -38,15 +33,15 @@ export default function ProjectSidebar({
           let cssClasses =
             "w-full text-left px-2 py-2 rounded-sm my-1 text-slate-400 hover:text-white hover:bg-slate-700";
 
-          if (project.id === selectedProjectId) {
+          if (project._id === selectedProjectId) {
             cssClasses += " bg-slate-700 text-white";
           }
 
           return (
-            <li key={project.id}>
+            <li key={project._id}>
               <button
                 className={cssClasses}
-                onClick={() => handleSelectProject(project.id)}
+                onClick={() => onSelectProject(project._id)}
               >
                 {project.title}
               </button>
