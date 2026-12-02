@@ -34,7 +34,11 @@ export default function ProjectsSidebar({
       <div className="text-sm md:text-base">
         <Button
           onClick={onStartAddProject}
-          className="w-auto lg:w-full rounded-md bg-blue-500 px-3 py-2 text-white hover:bg-blue-400 sm:px-4 lg:py-3"
+          className="w-auto lg:w-full rounded-md bg-blue-500 px-3 py-2 text-white sm:px-4 lg:py-3
+    cursor-pointer transition-all duration-300 ease-in-out
+    hover:bg-blue-400 hover:scale-[1.03]
+    hover:shadow-lg hover:shadow-blue-500/25
+    active:scale-95 motion-reduce:transform-none motion-reduce:transition-none"
         >
           + Add Project
         </Button>
