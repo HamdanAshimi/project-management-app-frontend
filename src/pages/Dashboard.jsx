@@ -17,7 +17,7 @@ export default function Dashboard() {
   } = useOutletContext();
 
   const selectedProject = projectsState.projects.find(
-    (project) => project.id === Number(projectId),
+    (project) => project._id === projectId,
   );
 
   if (!selectedProject) {
@@ -33,6 +33,7 @@ export default function Dashboard() {
   return (
     <div className="w-full min-w-0">
       <SelectedProject
+        key={selectedProject._id}
         project={selectedProject}
         onDelete={handleDeleteProject}
         onAddTask={handleAddTask}
@@ -40,7 +41,7 @@ export default function Dashboard() {
         onEditTask={handleEditTask}
         onEditProject={handleEditProject}
         tasks={projectsState.tasks.filter(
-          (task) => task.projectId === selectedProject.id,
+          (task) => task.projectId === selectedProject._id,
         )}
       />
     </div>

@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useNavigate, useOutletContext } from "react-router-dom";
 
 import Input from "../../ui/Input.jsx";
@@ -6,15 +6,18 @@ import Modal from "../../ui/Modal.jsx";
 
 export default function NewProject() {
   const navigate = useNavigate();
+
   const { handleAddProject } = useOutletContext();
+  const [isSaving, setIsSaving] = useState(false);
 
   const modal = useRef();
-
   const title = useRef();
   const description = useRef();
   const dueDate = useRef();
 
-  function handleSave() {
+  async function handleSave() {
+    if (isSaving) return;
+
     const enteredTitle = title.current.value;
     const enteredDescription = description.current.value;
     const enteredDueDate = dueDate.current.value;
@@ -28,11 +31,17 @@ export default function NewProject() {
       return;
     }
 
-    handleAddProject({
-      title: enteredTitle,
-      description: enteredDescription,
-      dueDate: enteredDueDate,
-    });
+    try {
+      setIsSaving(true);
+
+      await handleAddProject({
+        title: enteredTitle.trim(),
+        description: enteredDescription.trim(),
+        dueDate: enteredDueDate,
+      });
+    } finally {
+      setIsSaving(false);
+    }
   }
 
   function handleCancel() {
@@ -68,10 +77,11 @@ export default function NewProject() {
 
           <li>
             <button
-              className="px-5 py-2 text-sm text-white bg-blue-500 rounded-md hover:bg-blue-400 sm:px-6 sm:text-base"
+              disabled={isSaving}
+              className="px-5 py-2 text-sm text-white bg-blue-500 rounded-md hover:bg-blue-400 disabled:opacity-50 sm:px-6 sm:text-base"
               onClick={handleSave}
             >
-              Save
+              {isSaving ? "Saving..." : "Save"}
             </button>
           </li>
         </menu>

@@ -12,7 +12,6 @@ export default function ProjectSidebar({
 
   function handleSelectProject(id) {
     onSelectProject(id);
-    navigate(`/dashboard/projects/${id}`);
   }
 
   return (

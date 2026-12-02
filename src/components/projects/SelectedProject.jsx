@@ -43,9 +43,16 @@ export default function SelectedProject({
             {isEditing ? (
               <button
                 className="px-2 py-2 text-sm text-green-400 hover:text-green-300 sm:px-4 sm:text-base"
-                onClick={() => {
-                  onEditProject(project.id, editedTitle, editedDescription);
-                  setIsEditing(false);
+                onClick={async () => {
+                  const success = await onEditProject(
+                    project._id,
+                    editedTitle,
+                    editedDescription,
+                  );
+
+                  if (success) {
+                    setIsEditing(false);
+                  }
                 }}
               >
                 Save
