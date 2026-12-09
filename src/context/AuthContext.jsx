@@ -57,8 +57,41 @@ export function AuthProvider({ children }) {
     setUser(null);
   };
 
+  const deactivateAccount = async (password) => {
+    const response = await API.patch("/auth/deactivate", {
+      password,
+    });
+
+    logout();
+
+    return response.data;
+  };
+
+  const deleteAccount = async (password) => {
+    const response = await API.delete("/auth/delete-account", {
+      data: {
+        password,
+        confirmation: "DELETE",
+      },
+    });
+
+    logout();
+
+    return response.data;
+  };
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, signup, logout }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        loading,
+        login,
+        signup,
+        logout,
+        deactivateAccount,
+        deleteAccount,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

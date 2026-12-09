@@ -4,9 +4,12 @@ import { Toaster } from "react-hot-toast";
 import Login from "./pages/Login.jsx";
 import Signup from "./pages/Signup.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
-import NewProject from "./components/projects/NewProject.jsx";
+import AccountSettings from "./pages/AccountSettings.jsx";
+
 import DashboardLayout from "./layouts/DashboardLayout.jsx";
+
 import ProtectedRoute from "./components/auth/ProtectedRoute.jsx";
+import NewProject from "./components/projects/NewProject.jsx";
 
 const router = createBrowserRouter([
   {
@@ -36,6 +39,10 @@ const router = createBrowserRouter([
       {
         path: "projects/:projectId",
         element: <Dashboard />,
+      },
+      {
+        path: "settings",
+        element: <AccountSettings />,
       },
     ],
   },
