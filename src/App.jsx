@@ -5,6 +5,7 @@ import Login from "./pages/Login.jsx";
 import Signup from "./pages/Signup.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import AccountSettings from "./pages/AccountSettings.jsx";
+import NotFound from "./pages/NotFound.jsx";
 
 import DashboardLayout from "./layouts/DashboardLayout.jsx";
 
@@ -45,6 +46,12 @@ const router = createBrowserRouter([
         element: <AccountSettings />,
       },
     ],
+  },
+
+  // 404 Page
+  {
+    path: "*",
+    element: <NotFound />,
   },
 ]);
 

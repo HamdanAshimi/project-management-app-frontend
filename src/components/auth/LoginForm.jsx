@@ -53,7 +53,7 @@ export default function LoginForm() {
       await login(emailValue.trim(), passwordValue);
 
       toast.success("Login successful!");
-      navigate("/dashboard");
+      navigate("/dashboard", { replace: true });
     } catch (error) {
       toast.error(
         error.response?.data?.message || "Login failed. Please try again.",

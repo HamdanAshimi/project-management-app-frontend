@@ -19,7 +19,7 @@ export default function ProjectsSidebar({
   );
 
   function handleBack() {
-    navigate("/dashboard");
+    navigate("/dashboard", { replace: true });
     onClose?.();
   }
 

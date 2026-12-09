@@ -112,7 +112,7 @@ export default function DashboardLayout() {
 
       toast.success("Project deleted successfully!");
 
-      navigate("/dashboard");
+      navigate("/dashboard", { replace: true });
     } catch (error) {
       toast.error(error.response?.data?.message || "Failed to delete project.");
     }

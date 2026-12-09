@@ -45,7 +45,7 @@ export default function NewProject() {
   }
 
   function handleCancel() {
-    navigate("/dashboard");
+    navigate("/dashboard", { replace: true });
   }
 
   return (
