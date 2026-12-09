@@ -178,7 +178,7 @@ export default function AccountSettings() {
           <button
             type="button"
             onClick={openDeactivateModal}
-            className="w-full px-6 py-3 text-sm font-semibold transition border rounded-lg border-amber-500/50 text-amber-400 hover:bg-amber-500/10 sm:w-auto sm:min-w-[140px]"
+            className="w-full px-6 py-3 text-sm font-semibold transition border rounded-lg border-amber-500/50 text-amber-400 hover:bg-amber-500/10 sm:w-auto sm:min-w-35"
           >
             Deactivate
           </button>
@@ -200,7 +200,7 @@ export default function AccountSettings() {
           <button
             type="button"
             onClick={openDeleteModal}
-            className="w-full px-6 py-3 text-sm font-semibold text-red-400 transition border border-red-500/50 rounded-lg hover:bg-red-500/10 sm:w-auto sm:min-w-[170px]"
+            className="w-full px-6 py-3 text-sm font-semibold text-red-400 transition border border-red-500/50 rounded-lg hover:bg-red-500/10 sm:w-auto sm:min-w-42.5"
           >
             Delete Account
           </button>
