@@ -3,6 +3,7 @@ import { Outlet, useNavigate, useMatch } from "react-router-dom";
 import toast from "react-hot-toast";
 
 import DashboardHeader from "./DashboardHeader.jsx";
+import Loading from "../ui/Loading.jsx";
 import ProjectsSidebar from "../components/projects/ProjectsSidebar.jsx";
 import API from "../services/api.js";
 
@@ -121,9 +122,7 @@ export default function DashboardLayout() {
   // Tasks remain local for now
 
   if (loading) {
-    return (
-      <p className="mt-10 text-center text-slate-300">Loading projects...</p>
-    );
+    return <Loading fullScreen message="Loading your projects..." />;
   }
 
   if (loadError) {

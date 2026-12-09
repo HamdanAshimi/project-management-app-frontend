@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 import useAuth from "../components/auth/hooks/useAuth.js";
 import API from "../services/api.js";
+import Loading from "../ui/Loading.jsx";
 
 export default function DashboardOverview() {
   const navigate = useNavigate();
@@ -50,23 +51,77 @@ export default function DashboardOverview() {
     return (
       <div
         role="status"
+        aria-live="polite"
         className="space-y-6 animate-pulse motion-reduce:animate-none"
       >
-        <p className="sr-only">Loading dashboard overview</p>
+        <p className="sr-only">Loading dashboard overview...</p>
 
-        <div className="w-48 h-8 rounded-lg bg-slate-800" />
+        {/* Welcome section skeleton */}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-3">
+            <div className="w-36 h-3 rounded bg-slate-800" />
+            <div className="w-48 h-8 rounded-lg bg-slate-800" />
+            <div className="w-64 h-4 rounded bg-slate-800" />
+          </div>
 
-        <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+          <div className="w-32 h-11 rounded-lg bg-slate-800" />
+        </div>
+
+        {/* Statistics cards skeleton */}
+        <div className="grid grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
           {[1, 2, 3, 4].map((item) => (
             <div
               key={item}
-              className="h-28 border rounded-xl bg-slate-800 border-slate-700"
-            />
+              className="h-28 p-5 border rounded-xl bg-slate-800 border-slate-700"
+            >
+              <div className="w-24 h-3 rounded bg-slate-700" />
+              <div className="w-14 h-9 mt-4 rounded bg-slate-700" />
+            </div>
           ))}
         </div>
 
-        <div className="h-48 rounded-xl bg-slate-800" />
-        <div className="h-32 rounded-xl bg-slate-800" />
+        {/* Overall progress skeleton */}
+        <div className="p-5 border rounded-xl bg-slate-800 border-slate-700 sm:p-6">
+          <div className="w-48 h-5 rounded bg-slate-700" />
+          <div className="w-64 h-3 mt-3 rounded bg-slate-700" />
+
+          <div className="flex flex-col items-center gap-6 mt-6 sm:flex-row sm:gap-10">
+            <div className="w-36 h-36 rounded-full shrink-0 bg-slate-700 sm:w-40 sm:h-40" />
+
+            <div className="w-full space-y-5 sm:flex-1">
+              {[1, 2, 3].map((item) => (
+                <div key={item} className="flex items-center justify-between">
+                  <div className="w-32 h-4 rounded bg-slate-700" />
+                  <div className="w-8 h-4 rounded bg-slate-700" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Recent projects skeleton */}
+        <div>
+          <div className="w-36 h-5 rounded bg-slate-800" />
+          <div className="w-56 h-3 mt-3 rounded bg-slate-800" />
+
+          <div className="grid gap-4 mt-5 xl:grid-cols-2">
+            {[1, 2, 3, 4].map((item) => (
+              <div
+                key={item}
+                className="h-32 p-5 border rounded-xl bg-slate-800 border-slate-700"
+              >
+                <div className="flex justify-between gap-3">
+                  <div className="w-32 h-4 rounded bg-slate-700" />
+                  <div className="w-10 h-4 rounded bg-slate-700" />
+                </div>
+
+                <div className="w-full h-2 mt-6 rounded-full bg-slate-700" />
+
+                <div className="w-40 h-3 mt-4 rounded bg-slate-700" />
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     );
   }
@@ -90,6 +145,11 @@ export default function DashboardOverview() {
         </button>
       </div>
     );
+  }
+
+  // Validate dashboard response
+  if (!overview?.stats || !Array.isArray(overview.recentProjects)) {
+    return <Loading message="Preparing dashboard..." />;
   }
 
   const { stats, recentProjects } = overview;
@@ -204,7 +264,6 @@ export default function DashboardOverview() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <span className="w-3 h-3 bg-blue-500 rounded-full" />
-
                 <span className="text-sm text-slate-300">Completed Tasks</span>
               </div>
 
@@ -216,7 +275,6 @@ export default function DashboardOverview() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <span className="w-3 h-3 rounded-full bg-slate-600" />
-
                 <span className="text-sm text-slate-300">Pending Tasks</span>
               </div>
 
