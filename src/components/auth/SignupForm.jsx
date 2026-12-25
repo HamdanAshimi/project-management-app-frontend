@@ -53,7 +53,7 @@ export default function SignupForm() {
       await signup(fullName, email, password);
 
       toast.success("Account created successfully!");
-      navigate("/", { replace: true });
+      navigate("/dashboard", { replace: true });
     } catch (error) {
       toast.error(
         error.response?.data?.message ||

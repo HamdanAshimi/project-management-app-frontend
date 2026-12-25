@@ -49,6 +49,9 @@ export function AuthProvider({ children }) {
       password,
     });
 
+    localStorage.setItem("token", response.data.token);
+    setUser(response.data.user);
+
     return response.data;
   };
 
