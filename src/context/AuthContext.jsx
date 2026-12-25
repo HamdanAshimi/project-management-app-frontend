@@ -49,6 +49,9 @@ export function AuthProvider({ children }) {
       password,
     });
 
+    console.log("Signup user:", response.data.user);
+    console.log("Token received:", Boolean(response.data.token));
+
     localStorage.setItem("token", response.data.token);
     setUser(response.data.user);
 
